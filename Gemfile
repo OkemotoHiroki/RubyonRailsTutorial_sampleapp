@@ -57,7 +57,7 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
-  gem "listen"           
+  gem "listen"
   gem "spring"
   gem "spring-watcher-listen"
 end
@@ -68,6 +68,9 @@ group :test do
   gem "selenium-webdriver"
   gem "minitest"
   gem "minitest-reporters"
-  gem 'guard'
-  gem 'guard-minitest'
+  gem "guard"
+  gem "guard-minitest"
 end
+
+gem "dartsass-rails", "~> 0.5.1"
+gem "bootstrap"
