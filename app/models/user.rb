@@ -1,6 +1,6 @@
 class User < ApplicationRecord
   attr_accessor :remember_token, :activation_token, :reset_token
-
+  has_many :microposts, dependent: :destroy
   before_save :downcase_email
   before_create :create_activation_digest
 
@@ -58,6 +58,9 @@ class User < ApplicationRecord
     reset_sent_at < 2.hours.ago
   end
 
+  def feed
+    Micropost.where("user_id = ?", id)
+  end
   private
     def downcase_email
       self.email.downcase!
